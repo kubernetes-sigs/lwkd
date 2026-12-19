@@ -1,0 +1,6 @@
+{%- comment -%}
+  Tells the browser what color to give its own UI, from
+  _data/color_schemes.yml.
+{%- endcomment -%}
+{%- assign default_scheme = site.data.color_schemes.schemes | first -%}
+<meta name="theme-color" content="{{ default_scheme[1].colors.background | escape }}">
