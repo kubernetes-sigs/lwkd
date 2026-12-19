@@ -33,7 +33,7 @@ schemes:
     colors:
       # Page
       background: "#ffffff"
-      text: "#727272"
+      text: "#444"
       heading-primary: "#222"
       heading-secondary: "#393939"
       heading-tertiary: "#494949"
