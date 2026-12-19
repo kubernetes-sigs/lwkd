@@ -25,6 +25,11 @@ schemes:
       kbd-background: "#fafbfc"
       kbd-border: "#c6cbd1"
       kbd-edge: "#959da5"
+      # Images drawn for a light page: plate behind the logo, filter for the
+      # single-color social icons, backing for transparent images in posts
+      logo-background: transparent
+      icon-filter: none
+      image-background: transparent
       # Syntax highlighting, named after the role of the rouge tokens that
       # use each color (see _sass/color-scheme.scss for the token classes)
       syntax-comment: "#999988"

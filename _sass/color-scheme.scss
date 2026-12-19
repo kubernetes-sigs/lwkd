@@ -75,6 +75,22 @@
     color: var(--kbd-text);
   }
 
+  // Images drawn for a light page. The plate behind the logo is a shadow so
+  // that it takes up no room in the layout.
+  .logo {
+    background-color: var(--logo-background);
+    border-radius: 2px;
+    box-shadow: 0 0 0 4px var(--logo-background);
+  }
+
+  .social-icon {
+    filter: var(--icon-filter);
+  }
+
+  section img {
+    background-color: var(--image-background);
+  }
+
   // Syntax highlighting: rouge token classes grouped by role.
   .highlight {
     background-color: var(--code-background);
