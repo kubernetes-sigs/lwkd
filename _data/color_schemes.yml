@@ -3,9 +3,12 @@
 # assets/css/style.scss turns each entry under `colors` into a CSS custom
 # property of the same name, and _sass/color-scheme.scss points the theme's
 # selectors at those properties. _includes/color-scheme.html tells the browser
-# which schemes exist.
+# which schemes exist, and _includes/color-scheme-picker.html lists them for
+# the reader.
 #
 # The first scheme is the default. Each scheme has:
+#   label         its name in the theme picker
+#   icon          its Font Awesome icon in the theme picker
 #   color_scheme  the CSS `color-scheme` keyword, which styles form controls
 #                 and scrollbars to match
 #   media         optional media query under which the scheme replaces the
@@ -13,10 +16,19 @@
 #   colors        every scheme must define the same names
 #
 # A scheme can be forced regardless of the device by setting `attribute` on
-# the root element to the scheme's key.
+# the root element to the scheme's key. The picker's options are grouped under
+# the name `storage_key`.
+storage_key: lwkd-color-scheme
 attribute: data-color-scheme
+picker:
+  legend: Theme
+  # The option that goes back to following the device
+  system_label: System
+  system_icon: fa-adjust
 schemes:
   light:
+    label: Light
+    icon: fa-sun-o
     color_scheme: light
     colors:
       # Page
@@ -71,6 +83,8 @@ schemes:
       syntax-deleted-background: "#ffdddd"
       syntax-inserted-background: "#ddffdd"
   dark:
+    label: Dark
+    icon: fa-moon-o
     color_scheme: dark
     media: "(prefers-color-scheme: dark)"
     colors:

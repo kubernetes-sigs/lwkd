@@ -1,0 +1,19 @@
+{%- comment -%}
+  Lets the reader pick a color scheme from _data/color_schemes.yml, or go back
+  to following their device: a button showing the current choice that opens a
+  menu of the options. The options are radio buttons, so keyboard and screen
+  reader behavior comes from the browser.
+
+  Hidden, because nothing acts on a choice yet.
+{%- endcomment -%}
+{%- assign config = site.data.color_schemes -%}
+<div class="color-scheme-picker" hidden>
+  <button type="button" aria-expanded="false"><i class="fa fa-fw {{ config.picker.system_icon | escape }}" aria-hidden="true"></i></button>
+  <fieldset hidden>
+    <legend>{{ config.picker.legend | escape }}</legend>
+    {%- for scheme in config.schemes %}
+    <label><input type="radio" name="{{ config.storage_key | escape }}" value="{{ scheme[0] | escape }}"><span><i class="fa fa-fw {{ scheme[1].icon | escape }}" aria-hidden="true"></i> {{ scheme[1].label | escape }}</span></label>
+    {%- endfor %}
+    <label><input type="radio" name="{{ config.storage_key | escape }}" value="" checked><span><i class="fa fa-fw {{ config.picker.system_icon | escape }}" aria-hidden="true"></i> {{ config.picker.system_label | escape }}</span></label>
+  </fieldset>
+</div>
