@@ -1,0 +1,78 @@
+// Points every selector that jekyll-theme-minimal colors at the custom
+// properties generated from _data/color_schemes.yml. Color values belong in
+// that file, not here.
+//
+// Scoped to screens so that print keeps the theme's own colors.
+@media screen {
+  body {
+    background-color: var(--background);
+    color: var(--text);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--heading-primary);
+  }
+
+  h2 {
+    color: var(--heading-secondary);
+  }
+
+  h3, h4, h5, h6 {
+    color: var(--heading-tertiary);
+  }
+
+  strong {
+    color: var(--strong);
+  }
+
+  dt, th {
+    color: var(--term);
+  }
+
+  a {
+    color: var(--link);
+  }
+
+  a:hover, a:focus {
+    color: var(--link-hover);
+  }
+
+  a small, a:hover small {
+    color: var(--muted);
+  }
+
+  blockquote {
+    border-left-color: var(--border);
+  }
+
+  th, td {
+    border-bottom-color: var(--border);
+  }
+
+  hr {
+    background-color: var(--border);
+  }
+
+  // The theme only draws this border on narrow screens.
+  section {
+    border-color: var(--border);
+  }
+
+  code, pre {
+    color: var(--code-text);
+  }
+
+  pre {
+    background-color: var(--code-background);
+    border-color: var(--border);
+  }
+
+  kbd {
+    background-color: var(--kbd-background);
+    border-color: var(--kbd-border);
+    border-bottom-color: var(--kbd-edge);
+    box-shadow: inset 0 -1px 0 var(--kbd-edge);
+    color: var(--kbd-text);
+  }
+
+}

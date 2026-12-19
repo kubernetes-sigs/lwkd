@@ -3,6 +3,28 @@
 
 @import "jekyll-theme-minimal";
 
+// One mixin per scheme in _data/color_schemes.yml, declaring its colors as
+// custom properties.
+{% for scheme in site.data.color_schemes.schemes %}
+@mixin color-scheme-{{ scheme[0] }} {
+  {% for color in scheme[1].colors %}--{{ color[0] }}: {{ color[1] }};
+  {% endfor %}
+}
+{% endfor %}
+
+// Scoped to screens so that print keeps the theme's own colors.
+@media screen {
+  {% for scheme in site.data.color_schemes.schemes %}
+  {% if forloop.first %}
+  :root {
+    @include color-scheme-{{ scheme[0] }};
+  }
+  {% endif %}
+  {% endfor %}
+}
+
+@import "color-scheme";
+
 section a {
   text-decoration: underline;
 }

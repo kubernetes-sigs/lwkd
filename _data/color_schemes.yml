@@ -1,0 +1,27 @@
+# Color schemes for the site, and the only place their values are written down.
+#
+# assets/css/style.scss turns each entry under `colors` into a CSS custom
+# property of the same name, and _sass/color-scheme.scss points the theme's
+# selectors at those properties. The first scheme is the default.
+schemes:
+  light:
+    colors:
+      # Page
+      background: "#ffffff"
+      text: "#727272"
+      heading-primary: "#222"
+      heading-secondary: "#393939"
+      heading-tertiary: "#494949"
+      strong: "#222"
+      term: "#444"
+      muted: "#777"
+      link: "#267CB9"
+      link-hover: "#069"
+      border: "#e5e5e5"
+      # Code
+      code-text: "#333"
+      code-background: "#f8f8f8"
+      kbd-text: "#444d56"
+      kbd-background: "#fafbfc"
+      kbd-border: "#c6cbd1"
+      kbd-edge: "#959da5"
