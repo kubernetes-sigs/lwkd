@@ -2,9 +2,18 @@
 #
 # assets/css/style.scss turns each entry under `colors` into a CSS custom
 # property of the same name, and _sass/color-scheme.scss points the theme's
-# selectors at those properties. The first scheme is the default.
+# selectors at those properties. _includes/color-scheme.html tells the browser
+# which schemes exist.
+#
+# The first scheme is the default. Each scheme has:
+#   color_scheme  the CSS `color-scheme` keyword, which styles form controls
+#                 and scrollbars to match
+#   media         optional media query under which the scheme replaces the
+#                 default, so the site follows the device preference
+#   colors        every scheme must define the same names
 schemes:
   light:
+    color_scheme: light
     colors:
       # Page
       background: "#ffffff"
@@ -57,3 +66,56 @@ schemes:
       syntax-error-background: "#e3d2d2"
       syntax-deleted-background: "#ffdddd"
       syntax-inserted-background: "#ddffdd"
+  dark:
+    color_scheme: dark
+    media: "(prefers-color-scheme: dark)"
+    colors:
+      # Page
+      background: "#212529"
+      text: "#dee2e6"
+      heading-primary: "#f8f9fa"
+      heading-secondary: "#f8f9fa"
+      heading-tertiary: "#e9ecef"
+      strong: "#f8f9fa"
+      term: "#e9ecef"
+      muted: "#adb5bd"
+      link: "#8ab4f8"
+      link-hover: "#a9c1f5"
+      border: "#495057"
+      # Code
+      code-text: "#dee2e6"
+      code-background: "#1b1f22"
+      kbd-text: "#dee2e6"
+      kbd-background: "#2b3035"
+      kbd-border: "#495057"
+      kbd-edge: "#6c757d"
+      # Images
+      logo-background: "#f8f9fa"
+      icon-filter: invert(1)
+      image-background: "#fff"
+      # Syntax highlighting
+      syntax-comment: "#8b949e"
+      syntax-meta: "#8b949e"
+      syntax-keyword: "#ff7b72"
+      syntax-operator: "#e6edf3"
+      syntax-type: "#ffa657"
+      syntax-number: "#79c0ff"
+      syntax-string: "#a5d6ff"
+      syntax-regex: "#7ee787"
+      syntax-symbol: "#79c0ff"
+      syntax-name: "#7ee787"
+      syntax-builtin: "#79c0ff"
+      syntax-function: "#d2a8ff"
+      syntax-decorator: "#d2a8ff"
+      syntax-entity: "#ffa657"
+      syntax-tag: "#7ee787"
+      syntax-namespace: "#8b949e"
+      syntax-whitespace: "#8b949e"
+      syntax-generic: "#e6edf3"
+      syntax-subheading: "#d2a8ff"
+      syntax-output: "#8b949e"
+      syntax-traceback: "#ff7b72"
+      syntax-error: "#ffdcd7"
+      syntax-error-background: "#67060c"
+      syntax-deleted-background: "#67060c"
+      syntax-inserted-background: "#033a16"

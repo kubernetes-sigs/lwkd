@@ -7,17 +7,27 @@
 // custom properties.
 {% for scheme in site.data.color_schemes.schemes %}
 @mixin color-scheme-{{ scheme[0] }} {
+  color-scheme: {{ scheme[1].color_scheme }};
   {% for color in scheme[1].colors %}--{{ color[0] }}: {{ color[1] }};
   {% endfor %}
 }
 {% endfor %}
 
-// Scoped to screens so that print keeps the theme's own colors.
+// The first scheme is the default, and a scheme with a media query takes over
+// when the query matches. Scoped to screens so that print keeps the theme's own
+// colors.
 @media screen {
   {% for scheme in site.data.color_schemes.schemes %}
   {% if forloop.first %}
   :root {
     @include color-scheme-{{ scheme[0] }};
+  }
+  {% endif %}
+  {% if scheme[1].media %}
+  @media {{ scheme[1].media }} {
+    :root {
+      @include color-scheme-{{ scheme[0] }};
+    }
   }
   {% endif %}
   {% endfor %}

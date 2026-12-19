@@ -1,6 +1,14 @@
 {%- comment -%}
-  Tells the browser what color to give its own UI, from
-  _data/color_schemes.yml.
+  Tells the browser which color schemes the page supports and what color to
+  give its own UI for each, from _data/color_schemes.yml. Browsers use the
+  first theme-color whose media query matches, while in CSS the last matching
+  scheme wins, so these are listed in reverse with the default last.
 {%- endcomment -%}
-{%- assign default_scheme = site.data.color_schemes.schemes | first -%}
+{%- assign schemes = site.data.color_schemes.schemes -%}
+{%- assign default_scheme = schemes | first -%}
+{%- capture keywords %}{% for scheme in schemes %}{{ scheme[1].color_scheme }} {% endfor %}{% endcapture %}
+<meta name="color-scheme" content="{{ keywords | strip | escape }}">
+{%- for scheme in schemes reversed %}{% if scheme[1].media %}
+<meta name="theme-color" media="{{ scheme[1].media | escape }}" content="{{ scheme[1].colors.background | escape }}">
+{%- endif %}{% endfor %}
 <meta name="theme-color" content="{{ default_scheme[1].colors.background | escape }}">
