@@ -1,10 +1,18 @@
 {%- comment -%}
-  Tells the browser which color schemes the page supports and what color to
-  give its own UI for each, from _data/color_schemes.yml. Browsers use the
-  first theme-color whose media query matches, while in CSS the last matching
-  scheme wins, so these are listed in reverse with the default last.
+  Everything the <head> needs for color schemes, from _data/color_schemes.yml.
+
+  The meta tags tell the browser which schemes the page supports and what
+  color to give its own UI for each. Browsers use the first theme-color whose
+  media query matches, while in CSS the last matching scheme wins, so these
+  are listed in reverse with the default last.
+
+  The script applies a scheme the reader picked earlier, and runs the picker
+  from color-scheme-picker.html. It is inline and runs before the stylesheet
+  loads so that the page is never painted in the wrong scheme first. Without
+  it the site still follows the device preference.
 {%- endcomment -%}
-{%- assign schemes = site.data.color_schemes.schemes -%}
+{%- assign config = site.data.color_schemes -%}
+{%- assign schemes = config.schemes -%}
 {%- assign default_scheme = schemes | first -%}
 {%- capture keywords %}{% for scheme in schemes %}{{ scheme[1].color_scheme }} {% endfor %}{% endcapture %}
 <meta name="color-scheme" content="{{ keywords | strip | escape }}">
@@ -12,3 +20,173 @@
 <meta name="theme-color" media="{{ scheme[1].media | escape }}" content="{{ scheme[1].colors.background | escape }}">
 {%- endif %}{% endfor %}
 <meta name="theme-color" content="{{ default_scheme[1].colors.background | escape }}">
+<script>
+  (function () {
+    var storageKey = {{ config.storage_key | jsonify }};
+    var attribute = {{ config.attribute | jsonify }};
+    // Scheme name to browser UI color.
+    var themeColors = {
+      {%- for scheme in schemes %}
+      {{ scheme[0] | jsonify }}: {{ scheme[1].colors.background | jsonify }}{% unless forloop.last %},{% endunless %}
+      {%- endfor %}
+    };
+    var root = document.documentElement;
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    var deviceThemeColors = Array.prototype.map.call(metas, function (meta) {
+      return meta.content;
+    });
+
+    // The picker, its button and its menu, once the picker has been parsed.
+    var picker = null;
+    var button = null;
+    var menu = null;
+
+    // The stored scheme, or '' to follow the device. Storage can be blocked,
+    // and can hold a name this version of the site no longer has. A reader
+    // whose browser forces its own colors gets the device scheme, because a
+    // picked one would only change the few things forced colors leave alone.
+    function stored() {
+      try {
+        if (window.matchMedia('(forced-colors: active)').matches) {
+          return '';
+        }
+        var name = localStorage.getItem(storageKey);
+        return Object.prototype.hasOwnProperty.call(themeColors, name) ? name : '';
+      } catch (error) {
+        return '';
+      }
+    }
+
+    function store(name) {
+      try {
+        if (name) {
+          localStorage.setItem(storageKey, name);
+        } else {
+          localStorage.removeItem(storageKey);
+        }
+      } catch (error) {
+        // The choice still applies to this page.
+      }
+    }
+
+    function apply(name) {
+      if (name) {
+        root.setAttribute(attribute, name);
+      } else {
+        root.removeAttribute(attribute);
+      }
+      Array.prototype.forEach.call(metas, function (meta, index) {
+        meta.content = name ? themeColors[name] : deviceThemeColors[index];
+      });
+      if (picker) {
+        Array.prototype.forEach.call(picker.querySelectorAll('input'), function (input) {
+          input.checked = input.value === name;
+          if (input.checked) {
+            showOnButton(input.parentNode);
+          }
+        });
+      }
+    }
+
+    // The button shows the icon of the chosen option and is named after it.
+    function showOnButton(option) {
+      var name = menu.querySelector('legend').textContent + ': ' + option.textContent.trim();
+      button.replaceChild(
+        option.querySelector('[aria-hidden]').cloneNode(true),
+        button.querySelector('[aria-hidden]')
+      );
+      button.setAttribute('aria-label', name);
+      button.title = name;
+    }
+
+    function isOpen() {
+      return !menu.hidden;
+    }
+
+    function openPicker() {
+      menu.hidden = false;
+      button.setAttribute('aria-expanded', 'true');
+      // Opening the menu moves to the chosen option, so the arrow keys work
+      // at once.
+      var chosen = menu.querySelector('input:checked');
+      if (chosen) {
+        chosen.focus();
+      }
+    }
+
+    function closePicker(refocus) {
+      menu.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
+      if (refocus) {
+        button.focus();
+      }
+    }
+
+    apply(stored());
+
+    // color-scheme-picker.html announces the picker with this event as soon as
+    // it is parsed. Showing it then, instead of once the whole page has loaded,
+    // keeps it from popping in after the first paint.
+    document.addEventListener(storageKey, function (event) {
+      picker = event.target;
+      button = picker.querySelector('button');
+      menu = picker.querySelector('fieldset');
+      picker.addEventListener('change', function (change) {
+        store(change.target.value);
+        apply(change.target.value);
+      });
+      // Closing puts focus back on the button, which a click does not do by
+      // itself in every browser.
+      button.addEventListener('click', function () {
+        if (isOpen()) {
+          closePicker(true);
+        } else {
+          openPicker();
+        }
+      });
+      picker.addEventListener('keydown', function (key) {
+        if (isOpen() && key.key === 'Enter' && !key.repeat && key.target.name === storageKey) {
+          key.preventDefault();
+          closePicker(true);
+        }
+      });
+      // Picking an option with a pointer closes the menu. The click lands on
+      // the label's text or icon. The arrow keys also click the option they
+      // move to, on the input itself, and must leave the menu open.
+      picker.addEventListener('click', function (click) {
+        if (click.target.name !== storageKey && click.target.closest('label')) {
+          closePicker(true);
+        }
+      });
+      document.addEventListener('keydown', function (key) {
+        if (key.key === 'Escape' && isOpen()) {
+          closePicker(true);
+        }
+      });
+      picker.addEventListener('focusout', function (focus) {
+        if (isOpen() && focus.relatedTarget && !picker.contains(focus.relatedTarget)) {
+          closePicker(false);
+        }
+      });
+      document.addEventListener('pointerdown', function (event) {
+        if (isOpen() && !picker.contains(event.target)) {
+          closePicker(false);
+        }
+      });
+      apply(stored());
+      picker.hidden = false;
+    });
+
+    // Another tab changed the choice.
+    window.addEventListener('storage', function (event) {
+      if (event.key === null || event.key === storageKey) {
+        apply(stored());
+      }
+    });
+    // The page is shown again, perhaps from the back/forward cache after the
+    // choice changed, or with the options restored to an earlier state.
+    window.addEventListener('pageshow', function () {
+      apply(stored());
+    });
+  })();
+</script>

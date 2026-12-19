@@ -313,7 +313,9 @@
   }
 }
 
-@media print {
+// Nothing to pick on paper, nor when the browser forces its own colors: the
+// script in color-scheme.html follows the device then.
+@media print, (forced-colors: active) {
   .color-scheme-picker {
     display: none;
   }

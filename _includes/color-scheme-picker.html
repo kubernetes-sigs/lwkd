@@ -4,7 +4,9 @@
   menu of the options. The options are radio buttons, so keyboard and screen
   reader behavior comes from the browser.
 
-  Hidden, because nothing acts on a choice yet.
+  Hidden until the script in color-scheme.html has wired it up, so it never
+  shows as a control that does nothing. The script below tells that one the
+  picker is ready, with an event named after the storage key.
 {%- endcomment -%}
 {%- assign config = site.data.color_schemes -%}
 <div class="color-scheme-picker" hidden>
@@ -17,3 +19,8 @@
     <label><input type="radio" name="{{ config.storage_key | escape }}" value="" checked><span><i class="fa fa-fw {{ config.picker.system_icon | escape }}" aria-hidden="true"></i> {{ config.picker.system_label | escape }}</span></label>
   </fieldset>
 </div>
+<script>
+  document.currentScript.previousElementSibling.dispatchEvent(
+    new CustomEvent({{ config.storage_key | jsonify }}, { bubbles: true })
+  );
+</script>
