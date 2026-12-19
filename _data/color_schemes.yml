@@ -11,6 +11,10 @@
 #   media         optional media query under which the scheme replaces the
 #                 default, so the site follows the device preference
 #   colors        every scheme must define the same names
+#
+# A scheme can be forced regardless of the device by setting `attribute` on
+# the root element to the scheme's key.
+attribute: data-color-scheme
 schemes:
   light:
     color_scheme: light
