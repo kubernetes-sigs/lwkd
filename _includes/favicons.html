@@ -6,5 +6,5 @@
 <link rel="icon" type="image/svg+xml" href="{{ '/favicons/favicon.svg' | relative_url }}">
 <link rel="manifest" href="{{ '/favicons/site.webmanifest' | relative_url }}">
 <meta name="msapplication-config" content="{{ '/favicons/browserconfig.xml' | relative_url }}" />
-<meta name="msapplication-TileColor" content="#ffffff">
-<meta name="theme-color" content="#ffffff">
+{%- assign default_scheme = site.data.color_schemes.schemes | first %}
+<meta name="msapplication-TileColor" content="{{ default_scheme[1].colors.background | escape }}">

@@ -1,0 +1,322 @@
+// Points every selector that jekyll-theme-minimal and its rouge-github sheet
+// color at the custom properties generated from _data/color_schemes.yml. Color
+// values belong in that file, not here.
+//
+// Scoped to screens so that print keeps the theme's own colors.
+@media screen {
+  body {
+    background-color: var(--background);
+    color: var(--text);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--heading-primary);
+  }
+
+  h2 {
+    color: var(--heading-secondary);
+  }
+
+  h3, h4, h5, h6 {
+    color: var(--heading-tertiary);
+  }
+
+  strong {
+    color: var(--strong);
+  }
+
+  dt, th {
+    color: var(--term);
+  }
+
+  a {
+    color: var(--link);
+  }
+
+  a:hover, a:focus {
+    color: var(--link-hover);
+  }
+
+  a small, a:hover small {
+    color: var(--muted);
+  }
+
+  blockquote {
+    border-left-color: var(--border);
+  }
+
+  th, td {
+    border-bottom-color: var(--border);
+  }
+
+  hr {
+    background-color: var(--border);
+  }
+
+  // The theme only draws this border on narrow screens.
+  section {
+    border-color: var(--border);
+  }
+
+  code, pre {
+    color: var(--code-text);
+  }
+
+  pre {
+    background-color: var(--code-background);
+    border-color: var(--border);
+  }
+
+  kbd {
+    background-color: var(--kbd-background);
+    border-color: var(--kbd-border);
+    border-bottom-color: var(--kbd-edge);
+    box-shadow: inset 0 -1px 0 var(--kbd-edge);
+    color: var(--kbd-text);
+  }
+
+  // Images drawn for a light page. The plate behind the logo is a shadow so
+  // that it takes up no room in the layout.
+  .logo {
+    background-color: var(--logo-background);
+    border-radius: 2px;
+    box-shadow: 0 0 0 4px var(--logo-background);
+  }
+
+  .social-icon {
+    filter: var(--icon-filter);
+  }
+
+  section img {
+    background-color: var(--image-background);
+  }
+
+  // Theme picker: a button showing the current choice, which opens a menu of
+  // the options. It sits in the page's top padding, above the content column,
+  // so that it adds no height and the fixed header stays clear of the fixed
+  // footer. That space is the theme's 50px of padding plus the body's default
+  // margin, and the offset puts the button 19px from the top of its 58px.
+  .wrapper {
+    position: relative;
+  }
+
+  .color-scheme-picker {
+    position: absolute;
+    top: -39px;
+    right: 0;
+    z-index: 1;
+    font-size: 13px;
+    line-height: 30px;
+    white-space: nowrap;
+
+    &[hidden], fieldset[hidden] {
+      display: none;
+    }
+
+    button {
+      box-sizing: border-box;
+      height: 32px;
+      padding: 0 8px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background-color: var(--background);
+      color: inherit;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    button::after {
+      content: "";
+      display: inline-block;
+      margin-left: 4px;
+      border: 4px solid transparent;
+      border-top-color: currentColor;
+      border-bottom-width: 0;
+      vertical-align: middle;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 2px;
+    }
+
+    fieldset {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      min-width: 9em;
+      margin: 4px 0 0;
+      padding: 4px 0;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background-color: var(--background);
+    }
+
+    // The group's name and the radio buttons stay available to screen readers
+    // and the keyboard, but each option is drawn by the <span> after its
+    // radio button.
+    legend, input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+
+    label {
+      display: block;
+      position: relative;
+      cursor: pointer;
+    }
+
+    span {
+      display: block;
+      position: relative;
+      padding: 0 36px 0 10px;
+      line-height: 32px;
+    }
+
+    span:hover {
+      background-color: var(--code-background);
+    }
+
+    // A check mark drawn with two borders, so the chosen option is marked by
+    // a shape and needs no icon font.
+    input:checked + span::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      width: 4px;
+      height: 9px;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    input:focus-visible + span {
+      outline: 2px solid var(--link);
+      outline-offset: -2px;
+    }
+  }
+
+  // The narrowest layout has too little top padding for the button, which
+  // moves down beside the logo. 480px is one of the theme's own breakpoints.
+  @media (max-width: 480px) {
+    .color-scheme-picker {
+      top: 0;
+    }
+  }
+
+  // Syntax highlighting: rouge token classes grouped by role.
+  .highlight {
+    background-color: var(--code-background);
+
+    .c, .cd, .cm, .c1 {
+      color: var(--syntax-comment);
+    }
+
+    .cp, .cs, .gh, .bp {
+      color: var(--syntax-meta);
+    }
+
+    .k, .kc, .kd, .kn, .kp, .kr, .kv {
+      color: var(--syntax-keyword);
+    }
+
+    .o, .ow {
+      color: var(--syntax-operator);
+    }
+
+    .kt, .nc {
+      color: var(--syntax-type);
+    }
+
+    .m, .mb, .mf, .mh, .mi, .mo, .mx, .il {
+      color: var(--syntax-number);
+    }
+
+    .s, .sb, .sc, .sd, .s1, .s2, .se, .sh, .si, .sx {
+      color: var(--syntax-string);
+    }
+
+    .sr {
+      color: var(--syntax-regex);
+    }
+
+    .ss {
+      color: var(--syntax-symbol);
+    }
+
+    .na, .no, .nv, .vc, .vg, .vi {
+      color: var(--syntax-name);
+    }
+
+    .nb {
+      color: var(--syntax-builtin);
+    }
+
+    .ne, .nf, .nl {
+      color: var(--syntax-function);
+    }
+
+    .nd {
+      color: var(--syntax-decorator);
+    }
+
+    .ni {
+      color: var(--syntax-entity);
+    }
+
+    .nt {
+      color: var(--syntax-tag);
+    }
+
+    .gp, .nn {
+      color: var(--syntax-namespace);
+    }
+
+    .w {
+      color: var(--syntax-whitespace);
+    }
+
+    .ge, .gd, .gi {
+      color: var(--syntax-generic);
+    }
+
+    .gu {
+      color: var(--syntax-subheading);
+    }
+
+    .go {
+      color: var(--syntax-output);
+    }
+
+    .gr, .gt {
+      color: var(--syntax-traceback);
+    }
+
+    .err {
+      color: var(--syntax-error);
+      background-color: var(--syntax-error-background);
+    }
+
+    .gd {
+      background-color: var(--syntax-deleted-background);
+    }
+
+    .gi {
+      background-color: var(--syntax-inserted-background);
+    }
+  }
+}
+
+// Nothing to pick on paper, nor when the browser forces its own colors: the
+// script in color-scheme.html follows the device then.
+@media print, (forced-colors: active) {
+  .color-scheme-picker {
+    display: none;
+  }
+}

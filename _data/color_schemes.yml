@@ -1,0 +1,139 @@
+# Color schemes for the site, and the only place their values are written down.
+#
+# assets/css/style.scss turns each entry under `colors` into a CSS custom
+# property of the same name, and _sass/color-scheme.scss points the theme's
+# selectors at those properties. _includes/color-scheme.html tells the browser
+# which schemes exist and applies the reader's choice, and
+# _includes/color-scheme-picker.html lists them for the reader.
+#
+# The first scheme is the default. Each scheme has:
+#   label         its name in the theme picker
+#   icon          its Font Awesome icon in the theme picker
+#   color_scheme  the CSS `color-scheme` keyword, which styles form controls
+#                 and scrollbars to match
+#   media         optional media query under which the scheme replaces the
+#                 default, so the site follows the device preference
+#   colors        every scheme must define the same names
+#
+# Readers can pick a scheme instead of following their device. The choice is
+# kept in localStorage under `storage_key` and applied by setting `attribute`
+# on the root element to the scheme's key.
+storage_key: lwkd-color-scheme
+attribute: data-color-scheme
+picker:
+  legend: Theme
+  # The option that goes back to following the device
+  system_label: System
+  system_icon: fa-adjust
+schemes:
+  light:
+    label: Light
+    icon: fa-sun-o
+    color_scheme: light
+    colors:
+      # Page
+      background: "#ffffff"
+      text: "#444"
+      heading-primary: "#222"
+      heading-secondary: "#393939"
+      heading-tertiary: "#494949"
+      strong: "#222"
+      term: "#444"
+      muted: "#777"
+      link: "#267CB9"
+      link-hover: "#069"
+      border: "#e5e5e5"
+      # Code
+      code-text: "#333"
+      code-background: "#f8f8f8"
+      kbd-text: "#444d56"
+      kbd-background: "#fafbfc"
+      kbd-border: "#c6cbd1"
+      kbd-edge: "#959da5"
+      # Images drawn for a light page: plate behind the logo, filter for the
+      # single-color social icons, backing for transparent images in posts
+      logo-background: transparent
+      icon-filter: none
+      image-background: transparent
+      # Syntax highlighting, named after the role of the rouge tokens that
+      # use each color (see _sass/color-scheme.scss for the token classes)
+      syntax-comment: "#999988"
+      syntax-meta: "#999999"
+      syntax-keyword: "#000000"
+      syntax-operator: "#000000"
+      syntax-type: "#445588"
+      syntax-number: "#009999"
+      syntax-string: "#d14"
+      syntax-regex: "#009926"
+      syntax-symbol: "#990073"
+      syntax-name: "#008080"
+      syntax-builtin: "#0086B3"
+      syntax-function: "#990000"
+      syntax-decorator: "#3c5d5d"
+      syntax-entity: "#800080"
+      syntax-tag: "#000080"
+      syntax-namespace: "#555555"
+      syntax-whitespace: "#bbbbbb"
+      syntax-generic: "#000000"
+      syntax-subheading: "#aaaaaa"
+      syntax-output: "#888888"
+      syntax-traceback: "#aa0000"
+      syntax-error: "#a61717"
+      syntax-error-background: "#e3d2d2"
+      syntax-deleted-background: "#ffdddd"
+      syntax-inserted-background: "#ddffdd"
+  dark:
+    label: Dark
+    icon: fa-moon-o
+    color_scheme: dark
+    media: "(prefers-color-scheme: dark)"
+    colors:
+      # Page
+      background: "#212529"
+      text: "#dee2e6"
+      heading-primary: "#f8f9fa"
+      heading-secondary: "#f8f9fa"
+      heading-tertiary: "#e9ecef"
+      strong: "#f8f9fa"
+      term: "#e9ecef"
+      muted: "#adb5bd"
+      link: "#8ab4f8"
+      link-hover: "#a9c1f5"
+      border: "#495057"
+      # Code
+      code-text: "#dee2e6"
+      code-background: "#1b1f22"
+      kbd-text: "#dee2e6"
+      kbd-background: "#2b3035"
+      kbd-border: "#495057"
+      kbd-edge: "#6c757d"
+      # Images
+      logo-background: "#f8f9fa"
+      icon-filter: invert(1)
+      image-background: "#fff"
+      # Syntax highlighting
+      syntax-comment: "#8b949e"
+      syntax-meta: "#8b949e"
+      syntax-keyword: "#ff7b72"
+      syntax-operator: "#e6edf3"
+      syntax-type: "#ffa657"
+      syntax-number: "#79c0ff"
+      syntax-string: "#a5d6ff"
+      syntax-regex: "#7ee787"
+      syntax-symbol: "#79c0ff"
+      syntax-name: "#7ee787"
+      syntax-builtin: "#79c0ff"
+      syntax-function: "#d2a8ff"
+      syntax-decorator: "#d2a8ff"
+      syntax-entity: "#ffa657"
+      syntax-tag: "#7ee787"
+      syntax-namespace: "#8b949e"
+      syntax-whitespace: "#8b949e"
+      syntax-generic: "#e6edf3"
+      syntax-subheading: "#d2a8ff"
+      syntax-output: "#8b949e"
+      syntax-traceback: "#ff7b72"
+      syntax-error: "#ffdcd7"
+      syntax-error-background: "#67060c"
+      syntax-deleted-background: "#67060c"
+      syntax-inserted-background: "#033a16"
