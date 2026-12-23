@@ -1,16 +1,43 @@
 <script>
-  // Give each main section heading an icon that links to the section.
+  // Give each main section heading an icon that copies the section's address.
   (function () {
+    var status = document.createElement('span');
+    status.className = 'sr-only';
+    status.setAttribute('role', 'status');
+    document.body.appendChild(status);
+
     document.querySelectorAll('h2[id]').forEach(function (heading) {
       var name = heading.textContent.trim();
       var link = document.createElement('a');
       link.className = 'heading-link';
       link.href = '#' + heading.id;
-      link.title = 'Link to ' + name;
+      link.title = 'Copy link to ' + name;
       link.innerHTML = '<i class="fa fa-link" aria-hidden="true"></i>';
       // Keep the icon's label out of the heading's own name.
       heading.setAttribute('aria-label', name);
       heading.appendChild(link);
+
+      link.addEventListener('click', function (event) {
+        // Without the clipboard, or to open a new tab or window, this is an
+        // ordinary link to the section.
+        if (!navigator.clipboard || event.ctrlKey || event.metaKey || event.shiftKey) {
+          return;
+        }
+        event.preventDefault();
+        navigator.clipboard.writeText(location.origin + location.pathname + link.hash).then(function () {
+          history.replaceState(null, '', link.hash);
+          link.firstChild.className = 'fa fa-check';
+          status.textContent = 'Link copied';
+          setTimeout(function () {
+            link.firstChild.className = 'fa fa-link';
+            status.textContent = '';
+          }, 2000);
+        }, function () {
+          location.hash = link.hash;
+          // The browser does not scroll if the address already had this hash.
+          heading.scrollIntoView();
+        });
+      });
     });
   })();
 </script>
