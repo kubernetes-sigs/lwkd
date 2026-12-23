@@ -1,0 +1,16 @@
+<script>
+  // Give each main section heading an icon that links to the section.
+  (function () {
+    document.querySelectorAll('h2[id]').forEach(function (heading) {
+      var name = heading.textContent.trim();
+      var link = document.createElement('a');
+      link.className = 'heading-link';
+      link.href = '#' + heading.id;
+      link.title = 'Link to ' + name;
+      link.innerHTML = '<i class="fa fa-link" aria-hidden="true"></i>';
+      // Keep the icon's label out of the heading's own name.
+      heading.setAttribute('aria-label', name);
+      heading.appendChild(link);
+    });
+  })();
+</script>
