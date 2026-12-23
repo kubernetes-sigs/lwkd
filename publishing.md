@@ -2,7 +2,7 @@
 
 1. Merge all PRs.  
 2. Do a final edit of the edition.
-3. Update the timestamp to be reasonably close to the UTC time (but in the past).
+3. Check that the edition has no `date:` line at the top. The URL then uses the week-ending date from the filename.
 4. Push to branch, and then merge via PR.
 5. Publish on buttondown.
 6. Make Bluesky and Mastodon posts.
@@ -40,9 +40,9 @@ https://lwkd.info/$YEAR/$EDITION
 example:
 
 ```
-Week ending August 2: Steering candidates selected, CPU manager, Statefulset scaledown, NominatedNodeName
+Week ending May 24: 1.37 cycle begins, declarative validations, route controller
 
-https://lwkd.info/2026/20260806
+https://lwkd.info/2026/20260524
 
 #kubernetes #containers #CloudNative
 ```
