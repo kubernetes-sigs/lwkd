@@ -6,3 +6,25 @@
 section a {
   text-decoration: underline;
 }
+
+.heading-link {
+  display: inline-block;
+  min-width: 24px;
+  margin: -4px 0;
+  font-size: 0.7em;
+  line-height: 24px;
+  text-align: center;
+  opacity: 0.7;
+
+  &, &:hover, &:focus {
+    color: inherit;
+  }
+
+  &:hover, &:focus {
+    opacity: 1;
+  }
+
+  @media print {
+    display: none;
+  }
+}
