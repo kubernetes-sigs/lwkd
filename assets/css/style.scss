@@ -6,3 +6,49 @@
 section a {
   text-decoration: underline;
 }
+
+// Arrows below the edition, or on both sides of it when there is room.
+.edition-nav {
+  display: flex;
+  margin-bottom: 20px;
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 5px;
+    color: inherit;
+    font-size: 32px;
+    text-decoration: none;
+
+    &:hover {
+      background-color: rgba(127, 127, 127, 0.15);
+    }
+  }
+
+  [rel="next"] {
+    margin-left: auto;
+  }
+
+  // Centered in the theme's 90px gap between the sidebar and the 500px of
+  // text, and equally far from the text on the other side.
+  @media screen and (min-width: 1024px) {
+    margin-bottom: 0;
+
+    a {
+      position: fixed;
+      top: calc(50% - 22px);
+      margin-left: -67px;
+    }
+
+    [rel="next"] {
+      margin-left: 523px;
+    }
+  }
+
+  @media print {
+    display: none;
+  }
+}
