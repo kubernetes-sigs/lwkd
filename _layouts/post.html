@@ -6,6 +6,17 @@ layout: default
 
 {{content}}
 
+{% if page.previous or page.next %}
+<nav class="edition-nav" aria-label="Editions">
+  {% if page.previous %}
+  <a rel="prev" href="{{ page.previous.url | relative_url }}" title="Previous edition" aria-label="Previous edition"><i class="fa fa-angle-left"></i></a>
+  {% endif %}
+  {% if page.next %}
+  <a rel="next" href="{{ page.next.url | relative_url }}" title="Next edition" aria-label="Next edition"><i class="fa fa-angle-right"></i></a>
+  {% endif %}
+</nav>
+{% endif %}
+
 <p>
  <i>Last Week In Kubernetes Development (LWKD) is a product of <a href="/authors">multiple contributors</a> participating 
    in Kubernetes SIG Contributor Experience.  All original content is licensed
